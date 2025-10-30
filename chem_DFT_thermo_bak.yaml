@@ -1,0 +1,468 @@
+generator: ck2yaml
+input-files: [chem-gas.inp, tran.dat, chem-surface.inp]
+cantera-version: 2.6.0
+date: Wed, 29 Oct 2025 20:31:31 -0400
+
+units: {length: cm, time: s, quantity: mol, activation-energy: kcal/mol}
+
+phases:
+- name: gas
+  thermo: ideal-gas
+  elements: [H, D, T, C, Ci, O, Oi, N, Ne, Ar, He, Si, S, F, Cl, Br, I,
+    X]
+  species: [Ar, He, Ne, N2, CO2(1), proton(2), H(4), CH3CH2OH(13), H2O(14),
+    CO(15), CH2O2(35)]
+  transport: mixture-averaged
+  state: {T: 300.0, P: 1 atm}
+- name: surface1
+  thermo: ideal-surface
+  adjacent-phases: [gas]
+  elements: [H, D, T, C, Ci, O, Oi, N, Ne, Ar, He, Si, S, F, Cl, Br, I,
+    X]
+  species: [vacantX(3), CO2X(5), CHO2X(6), CO2HX(7), OCX(8), OX(9), CH2O2X(10),
+    CHOX(11), CH3CH2OHX(12), C2O2X2(16), CHOCOX(17), CHOCHOX2(18), CHOHCHOX(19),
+    CH2OHCHOX(20), CHCHOX(21), CH2CHOX(22), CH3CHOX(23), CH3CH2OX(24)]
+  site-density: 1.4319e-09
+  kinetics: surface
+  state: {T: 300.0, P: 1 atm}
+
+elements:
+- symbol: Ci
+  atomic-weight: 13.003
+- symbol: D
+  atomic-weight: 2.014
+- symbol: Oi
+  atomic-weight: 17.999
+- symbol: T
+  atomic-weight: 3.016
+- symbol: X
+  atomic-weight: 195.083
+
+species:
+- name: Ar
+  composition: {Ar: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 4561.14, 5000.0]
+    data:
+    - [2.5, -2.06855e-14, 2.6626637e-17, -1.11497399e-20, 1.4354179e-24,
+      -1659.44866, -1.23645465]
+    - [2.50001921, -1.64942466e-08, 5.30954718e-12, -7.59275309e-16, 4.06972192e-20,
+      -1659.46654, -1.23657685]
+  transport:
+    model: gas
+    geometry: atom
+    well-depth: 136.5
+    diameter: 3.33
+    note: NOx2018
+- name: He
+  composition: {He: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 4561.14, 5000.0]
+    data:
+    - [2.5, -2.06855e-14, 2.6626637e-17, -1.11497399e-20, 1.4354179e-24,
+      -915.992314, -1.64590644]
+    - [2.50001921, -1.64942466e-08, 5.30954718e-12, -7.59275309e-16, 4.06972192e-20,
+      -916.010198, -1.64602864]
+  transport:
+    model: gas
+    geometry: atom
+    well-depth: 10.2
+    diameter: 2.576
+    note: NOx2018
+- name: Ne
+  composition: {Ne: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 4561.14, 5000.0]
+    data:
+    - [2.5, -2.06855e-14, 2.6626637e-17, -1.11497399e-20, 1.4354179e-24,
+      -1033.19436, 0.301213744]
+    - [2.50001921, -1.64942466e-08, 5.30954718e-12, -7.59275309e-16, 4.06972192e-20,
+      -1033.21224, 0.301091539]
+  transport:
+    model: gas
+    geometry: atom
+    well-depth: 148.6
+    diameter: 3.758
+    note: Epsilon & sigma estimated with fixed Lennard Jones Parameters.
+      This is the fallback method! Try improving transport databases!
+- name: N2
+  composition: {N: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 1476.53, 5000.0]
+    data:
+    - [3.54135945, -6.93367052e-04, 2.1010046e-06, -1.28971036e-09, 2.58592696e-13,
+      -1750.50126, -1.78625673]
+    - [2.83319429, 1.60014038e-03, -6.09968198e-07, 1.06346678e-10, -6.90892934e-15,
+      -1582.25908, 1.76775577]
+  transport:
+    model: gas
+    geometry: linear
+    well-depth: 97.53
+    diameter: 3.621
+    polarizability: 1.76
+    rotational-relaxation: 4.0
+    note: NOx2018
+- name: CO2(1)
+  composition: {C: 1, O: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 978.22, 5000.0]
+    data:
+    - [3.28084116, 2.50189717e-03, 8.08177452e-06, -1.20508411e-08, 4.66534136e-12,
+      -5.03678028e+04, -0.194792386]
+    - [4.67428676, 2.60960724e-03, -9.85670704e-07, 1.9570932e-10, -1.49832473e-14,
+      -5.09181947e+04, -8.30646371]
+  transport:
+    model: gas
+    geometry: linear
+    well-depth: 244.0
+    diameter: 3.65
+    polarizability: 2.65
+    rotational-relaxation: 2.1
+    note: NOx2018
+- name: proton(2)
+  composition: {H: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 4561.14, 5000.0]
+    data:
+    - [2.5, -2.06855e-14, 2.6626637e-17, -1.11497399e-20, 1.4354179e-24,
+      -2144.82671, -13.9875645]
+    - [2.50001921, -1.64942466e-08, 5.30954718e-12, -7.59275309e-16, 4.06972192e-20,
+      -2144.8446, -13.9876867]
+  transport:
+    model: gas
+    geometry: atom
+    well-depth: 261.299
+    diameter: 4.053
+    note: Epsilon & sigma estimated with Tc=339.35 K, Pc=74.06 bar (from
+      Joback method)
+- name: H(4)
+  composition: {H: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 4561.14, 5000.0]
+    data:
+    - [2.5, -2.06855e-14, 2.6626637e-17, -1.11497399e-20, 1.4354179e-24,
+      2.44062558e+04, -5.23047756]
+    - [2.50001921, -1.64942466e-08, 5.30954718e-12, -7.59275309e-16, 4.06972192e-20,
+      2.4406238e+04, -5.23059977]
+  transport:
+    model: gas
+    geometry: atom
+    well-depth: 145.0
+    diameter: 2.05
+    note: NOx2018
+- name: CH3CH2OH(13)
+  composition: {C: 2, H: 6, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 983.99, 5000.0]
+    data:
+    - [3.24028517, 0.0104856486, 2.63978794e-05, -3.6930829e-08, 1.36716995e-11,
+      -3.49790692e+04, 2.55895194]
+    - [5.68484333, 0.0161314966, -5.96375433e-06, 1.08899502e-09, -7.69639953e-14,
+      -3.62145637e+04, -13.0285979]
+  transport:
+    model: gas
+    geometry: nonlinear
+    well-depth: 362.6
+    diameter: 4.53
+    rotational-relaxation: 1.5
+    note: NOx2018
+- name: H2O(14)
+  composition: {H: 2, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 1130.23, 5000.0]
+    data:
+    - [4.05763517, -7.87928344e-04, 2.90875033e-06, -1.47515927e-09, 2.12831582e-13,
+      -3.57022203e+04, -7.37165759]
+    - [2.84325508, 2.75107795e-03, -7.81027306e-07, 1.07242677e-10, -5.79384413e-15,
+      -3.53792486e+04, -1.14990234]
+  transport:
+    model: gas
+    geometry: nonlinear
+    well-depth: 572.4
+    diameter: 2.605
+    dipole: 1.844
+    rotational-relaxation: 4.0
+    note: NOx2018
+- name: CO(15)
+  composition: {C: 1, O: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 1571.64, 5000.0]
+    data:
+    - [3.56838006, -8.52126347e-04, 2.48917991e-06, -1.56331228e-09, 3.13595857e-13,
+      -1.52307082e+04, -1.6225363]
+    - [2.91306237, 1.64658459e-03, -6.88618225e-07, 1.21038084e-10, -7.84023588e-15,
+      -1.51273356e+04, 1.50882488]
+  transport:
+    model: gas
+    geometry: linear
+    well-depth: 98.1
+    diameter: 3.65
+    polarizability: 1.95
+    rotational-relaxation: 1.8
+    note: NOx2018
+- name: CH2O2(35)
+  composition: {C: 1, H: 2, O: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [293.15, 1000.0, 2000.0]
+    data:
+    - [13.9828152, 8.07094773e-05, -1.53259344e-07, 1.32648986e-10, -4.32758868e-14,
+      -5.04135699e+04, -21.9105715]
+    - [13.9995921, -1.26354032e-06, 2.44635089e-09, -1.40132815e-12, 2.64862147e-16,
+      -5.04164578e+04, -21.9885437]
+  transport:
+    model: gas
+    geometry: nonlinear
+    well-depth: 481.8
+    diameter: 3.626
+    dipole: 1.7
+    rotational-relaxation: 1.0
+    note: NOx2018
+- name: vacantX(3)
+  composition: {X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 1554.8, 5000.0]
+    data:
+    - [7.10141385e-03, -4.25621353e-05, 8.98537864e-08, -7.8019818e-11,
+      2.32466821e-14, -1400.70281, -7.63447093]
+    - [0.160299333, -2.52234596e-04, 1.14180863e-07, -1.21470772e-11, 3.85783251e-16,
+      -1470.6365, -8.51287397]
+- name: CO2X(5)
+  composition: {C: 1, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 875.18, 5000.0]
+    data:
+    - [-1.46244835, 0.0378467907, -7.61212247e-05, 7.18304298e-08, -2.50676366e-11,
+      -5.43827167e+04, 5.86471075]
+    - [2.0418873, 9.07406558e-03, -4.94339239e-06, 9.56499384e-10, -6.46916853e-14,
+      -5.45075781e+04, -7.78347438]
+- name: CHO2X(6)
+  composition: {C: 1, H: 1, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 904.63, 5000.0]
+    data:
+    - [-3.54238256, 0.101948777, -2.47598497e-04, 2.48897239e-07, -8.84756348e-11,
+      -5.86171531e+04, 29.3365697]
+    - [1.57807619, 0.0195760386, -1.19701415e-05, 2.26130038e-09, -1.4515175e-13,
+      -5.70994908e+04, 18.6552942]
+- name: CO2HX(7)
+  composition: {C: 1, H: 1, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 904.65, 5000.0]
+    data:
+    - [-3.56144969, 0.102793111, -2.50454348e-04, 2.52211596e-07, -8.97484193e-11,
+      -4.78291425e+04, 44.9317952]
+    - [1.42721346, 0.0199131332, -1.21819648e-05, 2.30170626e-09, -1.477658e-13,
+      -4.62429258e+04, 35.1199599]
+- name: OCX(8)
+  composition: {C: 1, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 902.23, 5000.0]
+    data:
+    - [-1.60556927, 0.0461061093, -1.11843158e-04, 1.12457454e-07, -4.00175923e-11,
+      -2.37827612e+04, 14.4862246]
+    - [0.821051398, 8.69576085e-03, -5.33603288e-06, 1.01640718e-09, -6.5688659e-14,
+      -2.31358824e+04, 9.04038405]
+- name: OX(9)
+  composition: {O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 873.71, 5000.0]
+    data:
+    - [-0.71249131, 0.0171469386, -3.2269961e-05, 2.7591574e-08, -8.84465916e-12,
+      -2.56645768e+04, -5.46600872]
+    - [2.13662579, 1.47252776e-03, -8.43505115e-07, 1.66114002e-10, -1.11724926e-14,
+      -2.60620301e+04, -18.2520982]
+- name: CH2O2X(10)
+  composition: {C: 1, H: 2, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 855.73, 5000.0]
+    data:
+    - [-1.86627328, 0.0464157702, -8.23134858e-05, 7.46361436e-08, -2.57957909e-11,
+      -5.890904e+04, 10.5351657]
+    - [2.69752889, 0.0143102627, -7.15304562e-06, 1.3705579e-09, -9.36343045e-14,
+      -5.92956889e+04, -8.46688173]
+- name: CHOX(11)
+  composition: {C: 1, H: 1, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 903.88, 5000.0]
+    data:
+    - [-2.57803298, 0.0742032253, -1.803154e-04, 1.81368137e-07, -6.45122618e-11,
+      -1.37183459e+04, 22.3929353]
+    - [1.16893772, 0.014204568, -8.69627098e-06, 1.64706976e-09, -1.05949729e-13,
+      -1.26221202e+04, 14.5055798]
+- name: CH3CH2OHX(12)
+  composition: {C: 2, H: 6, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 792.34, 5000.0]
+    data:
+    - [-2.21818623, 0.0531483105, -7.18749134e-05, 6.0709182e-08, -2.1201734e-11,
+      -3.71992158e+04, 8.91082561]
+    - [1.92689042, 0.0269893378, -1.24454661e-05, 2.37001399e-09, -1.64348558e-13,
+      -3.76918068e+04, -9.08532431]
+- name: C2O2X2(16)
+  composition: {C: 2, O: 2, X: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 971.86, 5000.0]
+    data:
+    - [3.07203829, 0.0168141752, -8.68287983e-06, -3.49962704e-09, 3.19898993e-12,
+      -3.49574404e+04, -21.2005787]
+    - [8.22876537, 3.85082551e-03, -1.42470853e-06, 2.67440842e-10, -1.98234526e-14,
+      -3.63498888e+04, -47.9387107]
+  sites: 2.0
+- name: CHOCOX(17)
+  composition: {C: 2, H: 1, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 967.97, 5000.0]
+    data:
+    - [3.27372528, 0.0103958026, 1.19487913e-05, -2.3905243e-08, 1.00347234e-11,
+      -4.19059321e+04, -14.3381926]
+    - [7.74368242, 5.67051855e-03, -2.03033021e-06, 3.9353079e-10, -3.00946866e-14,
+      -4.34152738e+04, -39.0841086]
+- name: CHOCHOX2(18)
+  composition: {C: 2, H: 2, O: 2, X: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 1039.27, 5000.0]
+    data:
+    - [3.26232469, 6.76850178e-03, 3.6809933e-05, -4.89028253e-08, 1.74515107e-11,
+      -6.30349758e+04, -17.7943865]
+    - [8.35164567, 0.0117781572, -5.92299073e-06, 1.28323258e-09, -9.92623558e-14,
+      -6.54211896e+04, -48.9343696]
+  sites: 2.0
+- name: CHOHCHOX(19)
+  composition: {C: 2, H: 3, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 963.68, 5000.0]
+    data:
+    - [2.29753138, 0.026994188, 4.25678789e-06, -3.11196048e-08, 1.52493838e-11,
+      -5.58197114e+04, -18.360076]
+    - [13.6827073, 5.22429116e-03, -1.52967363e-06, 3.28505857e-10, -2.88863236e-14,
+      -5.91975041e+04, -79.0061054]
+- name: CH2OHCHOX(20)
+  composition: {C: 2, H: 4, O: 2, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 876.23, 5000.0]
+    data:
+    - [2.2642515, 0.0455111359, -7.99010095e-05, 7.73701687e-08, -2.81234402e-11,
+      -3.50926207e+04, -10.2234647]
+    - [3.48091466, 0.0225152369, -1.06762446e-05, 1.9838729e-09, -1.33026805e-13,
+      -3.46362691e+04, -12.1116641]
+- name: CHCHOX(21)
+  composition: {C: 2, H: 2, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 963.03, 5000.0]
+    data:
+    - [3.06844203, 0.0151639514, 1.60953691e-06, -1.57285464e-08, 7.75170239e-12,
+      -9108.95861, -17.2071969]
+    - [8.84401509, 4.1137196e-03, -1.33239404e-06, 2.59625596e-10, -2.05996213e-14,
+      -1.08213614e+04, -47.9685668]
+- name: CH2CHOX(22)
+  composition: {C: 2, H: 3, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 835.17, 5000.0]
+    data:
+    - [-2.04504223, 0.047787972, -6.57222581e-05, 4.82090173e-08, -1.4121288e-11,
+      -1.9950949e+04, -0.937704842]
+    - [4.78084982, 0.0150974652, -7.01184219e-06, 1.34644298e-09, -9.41718118e-14,
+      -2.10911651e+04, -32.6395681]
+- name: CH3CHOX(23)
+  composition: {C: 2, H: 4, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 2042.66, 5000.0]
+    data:
+    - [3.51244745, 0.0158571632, -4.33786203e-06, -6.26454063e-10, 2.88836083e-13,
+      -1.29549059e+04, -16.768446]
+    - [8.99648874, 0.010705585, -4.65792845e-06, 8.17128191e-10, -5.17373175e-14,
+      -1.6360982e+04, -49.9960793]
+- name: CH3CH2OX(24)
+  composition: {C: 2, H: 5, O: 1, X: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [100.0, 1002.46, 5000.0]
+    data:
+    - [-1.65511344, 0.0392642106, -3.49545159e-05, 1.83232614e-08, -4.20871776e-12,
+      -3.18431683e+04, 4.49584293]
+    - [2.45082672, 0.0228809438, -1.04402066e-05, 2.020683e-09, -1.4312191e-13,
+      -3.26663861e+04, -15.3230809]
+
+reactions:
+- equation: vacantX(3) + CO2(1) <=> CO2X(5)  # Reaction 1
+  sticking-coefficient: {A: 5.0e-03, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CO2X(5) <=> CHO2X(6)  # Reaction 2
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CO2X(5) <=> CO2HX(7)  # Reaction 3
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: OX(9) + OCX(8) <=> vacantX(3) + CO2X(5)  # Reaction 4
+  rate-constant: {A: 3.7e+21, b: 0.0, Ea: 28.107}
+- equation: proton(2) + CHO2X(6) <=> CH2O2X(10)  # Reaction 5
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + OCX(8) + OCX(8) <=> OCX(8) + CHOX(11)  # Reaction 6
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: CHO2X(6) <=> CO2HX(7)  # Reaction 7
+  rate-constant: {A: 2.5e+12, b: 0.0, Ea: 21.463}
+- equation: proton(2) + CO2HX(7) <=> CH2O2X(10)  # Reaction 8
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + OCX(8) <=> CHOX(11)  # Reaction 9
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: vacantX(3) + CH3CH2OH(13) <=> CH3CH2OHX(12)  # Reaction 10
+  sticking-coefficient: {A: 0.1, b: 0.0, Ea: 0.0}
+- equation: vacantX(3) + vacantX(3) + CO2(1) <=> OX(9) + OCX(8)  # Reaction 11
+  sticking-coefficient: {A: 0.02, b: 0.0, Ea: 10.0}
+- equation: vacantX(3) + CHO2X(6) <=> OX(9) + CHOX(11)  # Reaction 12
+  rate-constant: {A: 8.733e+20, b: 0.0, Ea: 54.423}
+- equation: vacantX(3) + CH2O2(35) <=> CH2O2X(10)  # Reaction 13
+  sticking-coefficient: {A: 0.1, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CO2HX(7) <=> H2O(14) + OCX(8)  # Reaction 14
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: OCX(8) <=> vacantX(3) + CO(15)  # Reaction 15
+  rate-constant: {A: 1.0e+11, b: 0.0, Ea: 14.313}
+- equation: OCX(8) + OCX(8) <=> C2O2X2(16)  # Reaction 16
+  rate-constant: {A: 1.0e+15, b: 0.0, Ea: 25.172}
+- equation: proton(2) + C2O2X2(16) <=> vacantX(3) + CHOCOX(17)  # Reaction 17
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: OCX(8) + CHOX(11) <=> vacantX(3) + CHOCOX(17)  # Reaction 18
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: vacantX(3) + proton(2) + CHOCOX(17) <=> CHOCHOX2(18)  # Reaction 19
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CHOCHOX2(18) <=> vacantX(3) + CHOHCHOX(19)  # Reaction 20
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CHOHCHOX(19) <=> CH2OHCHOX(20)  # Reaction 21
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CHOHCHOX(19) <=> H2O(14) + CHCHOX(21)  # Reaction 22
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CH2OHCHOX(20) <=> H2O(14) + CH2CHOX(22)  # Reaction 23
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CHCHOX(21) <=> CH2CHOX(22)  # Reaction 24
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CH2CHOX(22) <=> CH3CHOX(23)  # Reaction 25
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CH3CHOX(23) <=> CH3CH2OX(24)  # Reaction 26
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
+- equation: proton(2) + CH3CH2OX(24) <=> CH3CH2OHX(12)  # Reaction 27
+  rate-constant: {A: 1.0, b: 0.0, Ea: 0.0}
